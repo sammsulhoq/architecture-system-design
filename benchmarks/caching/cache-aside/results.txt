@@ -1,0 +1,196 @@
+CACHE-ASIDE PERFORMANCE BENCHMARK
+======================================================================
+Runtime: 10.0.16
+Logical processors: 12
+Iterations per workload: 3
+Timestamp (UTC): 2026-12-23T04:05:02.5849849Z
+
+----------------------------------------------------------------------
+WORKLOAD: Cold cache
+Requests: 1,000
+----------------------------------------------------------------------
+
+Iteration 1
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                         7.185              7.117
+Requests/sec                        139,171            140,515
+Database reads                        1,000              1,000
+Successful lookups                    1,000              1,000
+Cache hit ratio                         N/A              0.00%
+Database load reduction: 0.00%
+Execution speedup: 1.01x
+
+Iteration 2
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                         8.046              6.980
+Requests/sec                        124,290            143,266
+Database reads                        1,000              1,000
+Successful lookups                    1,000              1,000
+Cache hit ratio                         N/A              0.00%
+Database load reduction: 0.00%
+Execution speedup: 1.15x
+
+Iteration 3
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                         6.455              6.474
+Requests/sec                        154,911            154,452
+Database reads                        1,000              1,000
+Successful lookups                    1,000              1,000
+Cache hit ratio                         N/A              0.00%
+Database load reduction: 0.00%
+Execution speedup: 1.00x
+
+----------------------------------------------------------------------
+WORKLOAD: Warm cache
+Requests: 10,000
+----------------------------------------------------------------------
+
+Iteration 1
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        87.838              0.577
+Requests/sec                        113,846         17,343,045
+Database reads                       10,000                  0
+Successful lookups                   10,000             10,000
+Cache hit ratio                         N/A            100.00%
+Database load reduction: 100.00%
+Execution speedup: 152.34x
+
+Iteration 2
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        73.674              0.612
+Requests/sec                        135,733         16,331,863
+Database reads                       10,000                  0
+Successful lookups                   10,000             10,000
+Cache hit ratio                         N/A            100.00%
+Database load reduction: 100.00%
+Execution speedup: 120.32x
+
+Iteration 3
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        64.326              0.626
+Requests/sec                        155,458         15,964,240
+Database reads                       10,000                  0
+Successful lookups                   10,000             10,000
+Cache hit ratio                         N/A            100.00%
+Database load reduction: 100.00%
+Execution speedup: 102.69x
+
+----------------------------------------------------------------------
+WORKLOAD: Missing keys
+Requests: 10,000
+----------------------------------------------------------------------
+
+Iteration 1
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        57.384              0.942
+Requests/sec                        174,265         10,620,221
+Database reads                       10,000                 10
+Successful lookups                        0                  0
+Cache hit ratio                         N/A             99.90%
+Database load reduction: 99.90%
+Execution speedup: 60.94x
+
+Iteration 2
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        59.100              0.813
+Requests/sec                        169,204         12,303,150
+Database reads                       10,000                 10
+Successful lookups                        0                  0
+Cache hit ratio                         N/A             99.90%
+Database load reduction: 99.90%
+Execution speedup: 72.71x
+
+Iteration 3
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        53.486              0.708
+Requests/sec                        186,967         14,116,318
+Database reads                       10,000                 10
+Successful lookups                        0                  0
+Cache hit ratio                         N/A             99.90%
+Database load reduction: 99.90%
+Execution speedup: 75.50x
+
+----------------------------------------------------------------------
+WORKLOAD: Mixed workload
+Requests: 10,000
+----------------------------------------------------------------------
+
+Iteration 1
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        66.490              1.512
+Requests/sec                        150,400          6,612,882
+Database reads                       10,000                110
+Successful lookups                    9,000              9,000
+Cache hit ratio                         N/A             98.90%
+Database load reduction: 98.90%
+Execution speedup: 43.97x
+
+Iteration 2
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        65.464              1.576
+Requests/sec                        152,755          6,346,789
+Database reads                       10,000                110
+Successful lookups                    9,000              9,000
+Cache hit ratio                         N/A             98.90%
+Database load reduction: 98.90%
+Execution speedup: 41.55x
+
+Iteration 3
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                        71.487              2.265
+Requests/sec                        139,886          4,415,401
+Database reads                       10,000                110
+Successful lookups                    9,000              9,000
+Cache hit ratio                         N/A             98.90%
+Database load reduction: 98.90%
+Execution speedup: 31.56x
+
+----------------------------------------------------------------------
+WORKLOAD: Concurrent requests
+Requests: 1,000
+----------------------------------------------------------------------
+
+Iteration 1
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                         2.378              0.561
+Requests/sec                        420,575          1,782,531
+Database reads                        1,000                  1
+Successful lookups                    1,000              1,000
+Cache hit ratio                         N/A             99.90%
+Database load reduction: 99.90%
+Execution speedup: 4.24x
+
+Iteration 2
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                         2.024              0.437
+Requests/sec                        494,144          2,286,760
+Database reads                        1,000                  1
+Successful lookups                    1,000              1,000
+Cache hit ratio                         N/A             99.90%
+Database load reduction: 99.90%
+Execution speedup: 4.63x
+
+Iteration 3
+Metric                        Direct SQLite        Cache-Aside
+----------------------------------------------------------------
+Duration (ms)                         3.075              0.354
+Requests/sec                        325,256          2,821,670
+Database reads                        1,000                  1
+Successful lookups                    1,000              1,000
+Cache hit ratio                         N/A             99.90%
+Database load reduction: 99.90%
+Execution speedup: 8.68x

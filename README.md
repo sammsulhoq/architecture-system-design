@@ -8,12 +8,22 @@ This repository explores the engineering principles behind scalable, reliable an
 
 ### Caching
 
-| Concept                                          | Implementation | Status      |
-| ------------------------------------------------ | -------------- | ----------- |
-| [Consistent Hashing](caching/consistent-hashing) | C# / .NET 10   | Implemented |
-| [LRU Cache](caching/lru-cache)                   | C# / .NET 10   | Implemented |
-| [LFU Cache](caching/lfu-cache)                   | C# / .NET 10   | Implemented |
-| Cache-Aside Pattern                              | Planned        | Pending     |
+| Concept                                          | Implementation                                                                        | Status                                 |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------- | -------------------------------------------- |
+| [Consistent Hashing](caching/consistent-hashing) | C# / .NET 10                                                                          | Implemented                            |
+| [LRU Cache](caching/lru-cache)                   | C# / .NET 10                                                                          | Implemented                            |
+| [LFU Cache](caching/lfu-cache)                   | C# / .NET 10                                                                          | Implemented                            |
+| Cache-Aside                                      | On-demand caching, TTL, negative caching, cache stampede prevention and observability | [Implementation](caching/cache-aside/) | [Tests](tests/caching/cache-aside/) | [Benchmark](benchmarks/caching/cache-aside/) |
+
+### Cache-Aside Pattern
+
+A practical Cache-Aside implementation backed by SQLite,
+demonstrating cache lifecycle management, negative caching,
+absolute expiration, concurrent access, write invalidation,
+cache stampede prevention and measurable database load reduction.
+
+Includes 25 automated test cases and a reproducible benchmark
+across five representative workloads.
 
 ### Performance Benchmarks
 
