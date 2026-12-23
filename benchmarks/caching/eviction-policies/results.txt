@@ -1,0 +1,189 @@
+CACHE EVICTION STRATEGIES BENCHMARK
+===================================
+Cache capacity: 100
+Requests per workload: 100,000
+Measured iterations: 5
+Random seed: 42
+.NET runtime: 10.0.16
+OS: Unix 6.8.0.151
+Logical processors: 12
+
+WORKING SET FITS
+------------------------------------------------------------
+
+FIFO
+Hits: 99,920
+Misses: 80
+Hit ratio: 99.92%
+Evictions: 0
+First-half hit ratio: 99.84%
+Second-half hit ratio: 100.00%
+Median duration: 1.70 ms
+Throughput: 58,761,312 requests/sec
+Min/Max duration: 1.70 / 1.71 ms
+
+LRU
+Hits: 99,920
+Misses: 80
+Hit ratio: 99.92%
+Evictions: 0
+First-half hit ratio: 99.84%
+Second-half hit ratio: 100.00%
+Median duration: 4.28 ms
+Throughput: 23,389,624 requests/sec
+Min/Max duration: 4.04 / 4.40 ms
+
+LFU
+Hits: 99,920
+Misses: 80
+Hit ratio: 99.92%
+Evictions: 0
+First-half hit ratio: 99.84%
+Second-half hit ratio: 100.00%
+Median duration: 6.27 ms
+Throughput: 15,944,894 requests/sec
+Min/Max duration: 6.22 / 6.36 ms
+
+HOT-COLD TRAFFIC
+------------------------------------------------------------
+
+FIFO
+Hits: 65,742
+Misses: 34,258
+Hit ratio: 65.74%
+Evictions: 34,158
+First-half hit ratio: 65.52%
+Second-half hit ratio: 65.97%
+Median duration: 2.77 ms
+Throughput: 36,075,036 requests/sec
+Min/Max duration: 2.72 / 2.79 ms
+
+LRU
+Hits: 78,174
+Misses: 21,826
+Hit ratio: 78.17%
+Evictions: 21,726
+First-half hit ratio: 77.93%
+Second-half hit ratio: 78.41%
+Median duration: 5.90 ms
+Throughput: 16,959,788 requests/sec
+Min/Max duration: 5.36 / 5.97 ms
+
+LFU
+Hits: 79,707
+Misses: 20,293
+Hit ratio: 79.71%
+Evictions: 20,193
+First-half hit ratio: 79.52%
+Second-half hit ratio: 79.90%
+Median duration: 12.17 ms
+Throughput: 8,214,295 requests/sec
+Min/Max duration: 11.97 / 12.68 ms
+
+UNIFORM RANDOM
+------------------------------------------------------------
+
+FIFO
+Hits: 10,002
+Misses: 89,998
+Hit ratio: 10.00%
+Evictions: 89,898
+First-half hit ratio: 10.02%
+Second-half hit ratio: 9.99%
+Median duration: 3.99 ms
+Throughput: 25,037,556 requests/sec
+Min/Max duration: 3.78 / 4.42 ms
+
+LRU
+Hits: 9,966
+Misses: 90,034
+Hit ratio: 9.97%
+Evictions: 89,934
+First-half hit ratio: 10.04%
+Second-half hit ratio: 9.89%
+Median duration: 13.51 ms
+Throughput: 7,403,185 requests/sec
+Min/Max duration: 8.10 / 16.07 ms
+
+LFU
+Hits: 9,972
+Misses: 90,028
+Hit ratio: 9.97%
+Evictions: 89,928
+First-half hit ratio: 10.04%
+Second-half hit ratio: 9.90%
+Median duration: 22.33 ms
+Throughput: 4,477,980 requests/sec
+Min/Max duration: 20.59 / 23.33 ms
+
+SEQUENTIAL SCAN
+------------------------------------------------------------
+
+FIFO
+Hits: 0
+Misses: 100,000
+Hit ratio: 0.00%
+Evictions: 99,900
+First-half hit ratio: 0.00%
+Second-half hit ratio: 0.00%
+Median duration: 4.04 ms
+Throughput: 24,756,152 requests/sec
+Min/Max duration: 3.49 / 5.02 ms
+
+LRU
+Hits: 0
+Misses: 100,000
+Hit ratio: 0.00%
+Evictions: 99,900
+First-half hit ratio: 0.00%
+Second-half hit ratio: 0.00%
+Median duration: 13.44 ms
+Throughput: 7,442,525 requests/sec
+Min/Max duration: 5.55 / 15.77 ms
+
+LFU
+Hits: 0
+Misses: 100,000
+Hit ratio: 0.00%
+Evictions: 99,900
+First-half hit ratio: 0.00%
+Second-half hit ratio: 0.00%
+Median duration: 16.18 ms
+Throughput: 6,180,966 requests/sec
+Min/Max duration: 7.20 / 17.45 ms
+
+CHANGING HOTSPOT
+------------------------------------------------------------
+
+FIFO
+Hits: 99,800
+Misses: 200
+Hit ratio: 99.80%
+Evictions: 100
+First-half hit ratio: 99.80%
+Second-half hit ratio: 99.80%
+Median duration: 1.51 ms
+Throughput: 66,067,653 requests/sec
+Min/Max duration: 1.51 / 1.52 ms
+
+LRU
+Hits: 99,800
+Misses: 200
+Hit ratio: 99.80%
+Evictions: 100
+First-half hit ratio: 99.80%
+Second-half hit ratio: 99.80%
+Median duration: 2.77 ms
+Throughput: 36,041,231 requests/sec
+Min/Max duration: 2.73 / 2.92 ms
+
+LFU
+Hits: 49,900
+Misses: 50,100
+Hit ratio: 49.90%
+Evictions: 50,000
+First-half hit ratio: 99.80%
+Second-half hit ratio: 0.00%
+Median duration: 7.69 ms
+Throughput: 13,002,379 requests/sec
+Min/Max duration: 7.39 / 7.77 ms

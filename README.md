@@ -12,8 +12,15 @@ This repository explores the engineering principles behind scalable, reliable an
 | ------------------------------------------------ | -------------- | ----------- |
 | [Consistent Hashing](caching/consistent-hashing) | C# / .NET 10   | Implemented |
 | [LRU Cache](caching/lru-cache)                   | C# / .NET 10   | Implemented |
-| LFU Cache                                        | Planned        | Pending     |
+| [LFU Cache](caching/lfu-cache)                   | C# / .NET 10   | Implemented |
 | Cache-Aside Pattern                              | Planned        | Pending     |
+
+### Performance Benchmarks
+
+| Benchmark                                                         | Focus                                                   |
+| ----------------------------------------------------------------- | ------------------------------------------------------- |
+| [Consistent Hashing](caching/consistent-hashing/benchmarks)       | Key distribution and topology-related remapping         |
+| [Cache Eviction Strategies](benchmarks/caching/eviction-policies) | Comparative FIFO, LRU and LFU behavior across workloads |
 
 ### Upcoming Engineering Domains
 
