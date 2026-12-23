@@ -1,21 +1,42 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+using System.Collections.Concurrent;
 
-namespace ConsistentHashingCache
+namespace ConsistentHashingCache;
+
+internal class CacheNode
 {
-    internal class CacheNode
+    private readonly ConcurrentDictionary<string, string> _store =
+        new(StringComparer.Ordinal);
+
+    public string Name { get; }
+
+    public int Count => _store.Count;
+
+    public CacheNode(string name)
     {
-        private readonly Dictionary<string, string> _store = new();
-        public string Name { get; }
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        Name = name;
+    }
 
-        public CacheNode(string name) => Name = name;
+    public void Put(string key, string value)
+    {
+        _store[key] = value;
+    }
 
-        public void Put(string key, string value) => _store[key] = value;
-        public string? Get(string key) => _store.TryGetValue(key, out var value) ? value : null;
+    public string? Get(string key)
+    {
+        return _store.TryGetValue(key, out var value)
+            ? value
+            : null;
+    }
 
-        public void Delete(string key) => _store.Remove(key);
+    public bool Delete(string key)
+    {
+        return _store.TryRemove(key, out _);
+    }
+
+    public KeyValuePair<string, string>[] Snapshot()
+    {
+        return _store.ToArray();
     }
 }

@@ -1,0 +1,76 @@
+CONSISTENT HASHING BENCHMARK
+============================
+Keys: 100,000
+Virtual nodes per physical node: 100
+.NET runtime: 10.0.16
+OS: Unix 6.8.0.151
+Logical processors: 12
+
+Modulo: initial distribution
+---------------------------------------------
+Node-A: 33,218 (33.22%)
+Node-B: 33,296 (33.30%)
+Node-C: 33,486 (33.49%)
+Distribution variation (CV): 0.34%
+
+Consistent: initial distribution
+---------------------------------------------
+Node-A: 32,835 (32.84%)
+Node-B: 34,136 (34.14%)
+Node-C: 33,029 (33.03%)
+Distribution variation (CV): 1.72%
+
+Modulo: expanded distribution
+---------------------------------------------
+Node-A: 25,317 (25.32%)
+Node-B: 24,905 (24.91%)
+Node-C: 24,871 (24.87%)
+Node-D: 24,907 (24.91%)
+Distribution variation (CV): 0.73%
+
+Consistent: expanded distribution
+---------------------------------------------
+Node-A: 27,029 (27.03%)
+Node-B: 24,669 (24.67%)
+Node-C: 23,358 (23.36%)
+Node-D: 24,944 (24.94%)
+Distribution variation (CV): 5.26%
+
+ADDING NODE-D (3 -> 4 NODES)
+---------------------------------------------
+Modulo hashing: 75,048 keys (75.05%)
+Consistent hashing: 24,944 keys (24.94%)
+Relative remapping reduction: 66.76%
+
+REMOVING NODE-B (4 -> 3 NODES)
+---------------------------------------------
+Modulo hashing: 74,752 keys (74.75%)
+Consistent hashing: 24,669 keys (24.67%)
+Relative remapping reduction: 67.00%
+
+Modulo: final distribution
+---------------------------------------------
+Node-A: 33,218 (33.22%)
+Node-C: 33,296 (33.30%)
+Node-D: 33,486 (33.49%)
+Distribution variation (CV): 0.34%
+
+Consistent: final distribution
+---------------------------------------------
+Node-A: 35,890 (35.89%)
+Node-C: 33,222 (33.22%)
+Node-D: 30,888 (30.89%)
+Distribution variation (CV): 6.13%
+
+LOOKUP PERFORMANCE
+------------------
+
+Modulo hashing
+Median duration: 34.85 ms
+Throughput: 2,869,762 lookups/sec
+Min/Max: 34.71 / 39.10 ms
+
+Consistent hashing
+Median duration: 42.81 ms
+Throughput: 2,336,007 lookups/sec
+Min/Max: 39.51 / 66.40 ms

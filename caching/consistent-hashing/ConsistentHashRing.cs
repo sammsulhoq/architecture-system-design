@@ -1,56 +1,123 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata.Ecma335;
+﻿
+using System.Buffers.Binary;
+using System.Globalization;
+using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 
-namespace ConsistentHashingCache
+namespace ConsistentHashingCache;
+
+internal class ConsistentHashRing<T> where T : notnull
 {
-    internal class ConsistentHashRing<T>
+    private readonly SortedList<ulong, T> _circle = new();
+
+    private readonly Dictionary<string, List<ulong>> _positions =
+        new(StringComparer.Ordinal);
+
+    private readonly Func<T, string> _nodeIdentity;
+    private readonly int _replicas;
+
+    public ConsistentHashRing(
+        Func<T, string> nodeIdentity,
+        int replicas = 100)
     {
-        private readonly SortedDictionary<int, T> _circle = new();
-        private readonly int _replicas;
+        ArgumentNullException.ThrowIfNull(nodeIdentity);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(replicas);
 
-        public ConsistentHashRing(int capacity = 100)
+        _nodeIdentity = nodeIdentity;
+        _replicas = replicas;
+    }
+
+    public void AddNode(T node)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+
+        string nodeId = _nodeIdentity(node);
+        ArgumentException.ThrowIfNullOrWhiteSpace(nodeId);
+
+        if (_positions.ContainsKey(nodeId))
         {
-            _replicas = capacity;
+            throw new InvalidOperationException(
+                $"Node '{nodeId}' already exists.");
         }
 
-        public void AddNode(T node)
-        {
-            for (int i = 0; i < _replicas; i++) {
-                int hash = GetHash(node.ToString() + i);
-                _circle[hash] = node;
-            }
-        }
+        var positions = new List<ulong>(_replicas);
+        var uniquePositions = new HashSet<ulong>();
 
-        public void RemoveNode(T node)
+        for (int i = 0; i < _replicas; i++)
         {
-            for (int i = 0; i < _replicas; ++i)
+            string virtualNodeId =
+                $"node:{nodeId}:{i.ToString(CultureInfo.InvariantCulture)}";
+
+            ulong hash = GetHash(virtualNodeId);
+
+            if (_circle.ContainsKey(hash) ||
+                !uniquePositions.Add(hash))
             {
-                int hash = GetHash(node.ToString() + i);
-                _circle.Remove(hash);
+                throw new InvalidOperationException(
+                    $"Hash collision for virtual node '{virtualNodeId}'.");
             }
+
+            positions.Add(hash);
         }
 
-        public T GetNode(string key)
+        foreach (ulong position in positions)
         {
-            if (_circle.Count == 0)
-            {
-                throw new InvalidOperationException("Hashring is empty!");
-            }
-
-            int hash = GetHash(key);
-            foreach (var h in _circle.Keys)
-            {
-                if (hash <= h) 
-                    return _circle[h];
-            }
-
-            return _circle.First().Value;
+            _circle.Add(position, node);
         }
 
-        private int GetHash(string input) => input.GetHashCode();
+        _positions.Add(nodeId, positions);
+    }
+
+    public void RemoveNode(T node)
+    {
+        ArgumentNullException.ThrowIfNull(node);
+
+        string nodeId = _nodeIdentity(node);
+
+        if (!_positions.Remove(nodeId, out var positions))
+            return;
+
+        foreach (ulong position in positions)
+        {
+            _circle.Remove(position);
+        }
+    }
+
+    public T GetNode(string key)
+    {
+        ArgumentNullException.ThrowIfNull(key);
+
+        if (_circle.Count == 0)
+        {
+            throw new InvalidOperationException(
+                "Hash ring is empty.");
+        }
+
+        ulong hash = GetHash($"key:{key}");
+
+        int left = 0;
+        int right = _circle.Count;
+
+        while (left < right)
+        {
+            int middle = left + (right - left) / 2;
+
+            if (_circle.Keys[middle] < hash)
+                left = middle + 1;
+            else
+                right = middle;
+        }
+
+        // Wrap around when the key exceeds the final position.
+        return _circle.Values[
+            left == _circle.Count ? 0 : left];
+    }
+
+    private static ulong GetHash(string input)
+    {
+        byte[] bytes = Encoding.UTF8.GetBytes(input);
+        byte[] hash = SHA256.HashData(bytes);
+
+        return BinaryPrimitives.ReadUInt64BigEndian(hash);
     }
 }
