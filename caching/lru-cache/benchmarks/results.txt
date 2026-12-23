@@ -1,0 +1,101 @@
+LRU VS FIFO CACHE BENCHMARK
+===========================
+Cache capacity: 100
+Requests per workload: 100,000
+Measured iterations: 5
+Random seed: 42
+.NET runtime: 10.0.16
+OS: Unix 6.8.0.151
+Logical processors: 12
+
+WORKING SET FITS
+---------------------------------------------
+
+LRU
+Hits: 99,920
+Misses: 80
+Hit ratio: 99.92%
+Evictions: 0
+Median duration: 2.14 ms
+Throughput: 46,737,708 requests/sec
+Min/Max duration: 2.12 / 2.33 ms
+
+FIFO
+Hits: 99,920
+Misses: 80
+Hit ratio: 99.92%
+Evictions: 0
+Median duration: 1.68 ms
+Throughput: 59,630,292 requests/sec
+Min/Max duration: 1.67 / 1.69 ms
+
+LRU hit ratio difference: 0.00 percentage points
+
+HOT-COLD TRAFFIC
+---------------------------------------------
+
+LRU
+Hits: 78,174
+Misses: 21,826
+Hit ratio: 78.17%
+Evictions: 21,726
+Median duration: 3.94 ms
+Throughput: 25,362,043 requests/sec
+Min/Max duration: 3.57 / 4.10 ms
+
+FIFO
+Hits: 65,742
+Misses: 34,258
+Hit ratio: 65.74%
+Evictions: 34,158
+Median duration: 3.93 ms
+Throughput: 25,462,138 requests/sec
+Min/Max duration: 3.78 / 3.95 ms
+
+LRU hit ratio difference: 12.43 percentage points
+
+UNIFORM RANDOM
+---------------------------------------------
+
+LRU
+Hits: 9,966
+Misses: 90,034
+Hit ratio: 9.97%
+Evictions: 89,934
+Median duration: 6.04 ms
+Throughput: 16,543,966 requests/sec
+Min/Max duration: 5.78 / 6.45 ms
+
+FIFO
+Hits: 10,002
+Misses: 89,998
+Hit ratio: 10.00%
+Evictions: 89,898
+Median duration: 6.54 ms
+Throughput: 15,297,537 requests/sec
+Min/Max duration: 5.84 / 6.60 ms
+
+LRU hit ratio difference: -0.04 percentage points
+
+SEQUENTIAL SCAN
+---------------------------------------------
+
+LRU
+Hits: 0
+Misses: 100,000
+Hit ratio: 0.00%
+Evictions: 99,900
+Median duration: 4.74 ms
+Throughput: 21,105,952 requests/sec
+Min/Max duration: 4.65 / 5.05 ms
+
+FIFO
+Hits: 0
+Misses: 100,000
+Hit ratio: 0.00%
+Evictions: 99,900
+Median duration: 4.94 ms
+Throughput: 20,239,637 requests/sec
+Min/Max duration: 4.70 / 5.03 ms
+
+LRU hit ratio difference: 0.00 percentage points

@@ -11,7 +11,7 @@ This repository explores the engineering principles behind scalable, reliable an
 | Concept                                          | Implementation | Status      |
 | ------------------------------------------------ | -------------- | ----------- |
 | [Consistent Hashing](caching/consistent-hashing) | C# / .NET 10   | Implemented |
-| LRU Cache                                        | Planned        | Pending     |
+| [LRU Cache](caching/lru-cache)                   | C# / .NET 10   | Implemented |
 | LFU Cache                                        | Planned        | Pending     |
 | Cache-Aside Pattern                              | Planned        | Pending     |
 
