@@ -25,6 +25,12 @@ cache stampede prevention and measurable database load reduction.
 Includes 25 automated test cases and a reproducible benchmark
 across five representative workloads.
 
+## Probabilistic Data Structures
+
+| Implementation | Description                                                                                                            | Source                                        | Tests                                      | Benchmark                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------ | --------------------------------------------------- |
+| Bloom Filter   | Memory-efficient probabilistic membership testing, saturation monitoring, concurrency and cache penetration prevention | [Implementation](probabilistic/bloom-filter/) | [Tests](tests/probabilistic/bloom-filter/) | [Benchmark](benchmarks/probabilistic/bloom-filter/) |
+
 ### Performance Benchmarks
 
 | Benchmark                                                         | Focus                                                   |

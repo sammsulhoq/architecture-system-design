@@ -1,0 +1,82 @@
+BLOOM FILTER PERFORMANCE BENCHMARK
+==================================================================================
+Runtime            : .NET 10.0.16
+Operating system   : Ubuntu 24.04.5 LTS
+Architecture       : X64
+Logical processors : 12
+Timestamp (UTC)    : 2026-12-24T02:35:17.0600948Z
+
+--- MEMBERSHIP BENCHMARK ---
+Inserted keys : 50,000
+Lookup count  : 100,000
+Workload      : 50% present, 50% absent
+
+Iteration 1
+HashSet         |      3.568 ms |   28,026,120 lookups/sec | Matches: 50,000
+Bloom Filter    |     47.211 ms |    2,118,159 lookups/sec | Matches: 50,464
+False positives: 464
+Observed FPR   : 0.93%
+
+Iteration 2
+HashSet         |      2.015 ms |   49,632,718 lookups/sec | Matches: 50,000
+Bloom Filter    |     50.776 ms |    1,969,434 lookups/sec | Matches: 50,464
+False positives: 464
+Observed FPR   : 0.93%
+
+Iteration 3
+HashSet         |      1.657 ms |   60,350,030 lookups/sec | Matches: 50,000
+Bloom Filter    |     51.107 ms |    1,956,671 lookups/sec | Matches: 50,464
+False positives: 464
+Observed FPR   : 0.93%
+
+--- MEMORY COMPARISON ---
+HashSet estimated retained bytes : 1,047,334
+Bloom estimated retained bytes   : 60,056
+Bloom theoretical bit storage    : 59,907
+Estimated memory reduction       : 94.27%
+
+--- SATURATION BENCHMARK ---
+Designed capacity: 10,000
+Target FPR       : 1%
+Absent keys      : 20,000
+
+Capacity        Inserted   Occupancy   Theoretical   Estimated    Observed      FN
+----------------------------------------------------------------------------------
+50%                5,000      30.57%         0.03%       0.02%       0.03%       0
+100%              10,000      51.92%         1.00%       1.02%       1.03%       0
+200%              20,000      76.88%        15.75%      15.87%      15.43%       0
+500%              50,000      97.35%        83.19%      82.86%      82.64%       0
+
+--- DATABASE BENCHMARK ---
+Existing requests : 1,000
+Missing requests  : 10,000
+Total requests    : 11,000
+
+Iteration 1
+Filter initialization: 0.940 ms
+Direct SQLite   |    426.445 ms |       25,795 req/sec | DB reads: 11,000
+Bloom Filter    |     47.554 ms |      231,317 req/sec | DB reads: 1,113
+Database load reduction: 89.88%
+Execution speedup      : 8.97x
+Observed FPR           : 1.13%
+Rejected requests      : 9,887
+
+Iteration 2
+Filter initialization: 1.079 ms
+Direct SQLite   |    394.466 ms |       27,886 req/sec | DB reads: 11,000
+Bloom Filter    |     47.936 ms |      229,471 req/sec | DB reads: 1,113
+Database load reduction: 89.88%
+Execution speedup      : 8.23x
+Observed FPR           : 1.13%
+Rejected requests      : 9,887
+
+Iteration 3
+Filter initialization: 0.824 ms
+Direct SQLite   |    432.175 ms |       25,453 req/sec | DB reads: 11,000
+Bloom Filter    |     45.215 ms |      243,283 req/sec | DB reads: 1,113
+Database load reduction: 89.88%
+Execution speedup      : 9.56x
+Observed FPR           : 1.13%
+Rejected requests      : 9,887
+
+All benchmarks completed.
