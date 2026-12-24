@@ -1,0 +1,36 @@
+CIRCUIT BREAKER FAILURE-SIMULATION BENCHMARK
+Runtime: .NET 10.0.16
+OS: Ubuntu 24.04.5 LTS
+Architecture: X64
+Logical processors: 12
+Timestamp UTC: 2026-12-24T05:46:46.5272132Z
+Workload: 600 requests, 100 ms simulated spacing, 3 iterations
+Consecutive threshold: 3; rolling threshold: 50% / min 10 / 2s window
+Cooldown: 2s; recovery: 2 sequential successful probes
+Timing includes clock advancement and exception handling, not network latency.
+
+--- Healthy ---
+Mode                Calls  Success  Failures  Rejected   Opens    Median ms   Avoided
+Direct                600      600         0         0       0        0.023      0.0%
+Consecutive           600      600         0         0       0        0.060      0.0%
+Rolling ratio         600      600         0         0       0        0.100      0.0%
+
+--- Sustained outage and recovery ---
+Mode                Calls  Success  Failures  Rejected   Opens    Median ms   Avoided
+Direct                600      300       300         0       0        0.536      0.0%
+Consecutive           315      298        17       285      15        0.774     47.5%
+Rolling ratio         315      291        24       285      15        0.797     47.5%
+
+--- Intermittent failures ---
+Mode                Calls  Success  Failures  Rejected   Opens    Median ms   Avoided
+Direct                600      400       200         0       0        0.420      0.0%
+Consecutive           600      400       200         0       0        0.830      0.0%
+Rolling ratio         600      400       200         0       0        0.886      0.0%
+
+--- Repeated outages ---
+Mode                Calls  Success  Failures  Rejected   Opens    Median ms   Avoided
+Direct                600      400       200         0       0        0.388      0.0%
+Consecutive           410      396        14       190      10        0.611     31.7%
+Rolling ratio         410      382        28       190      10        0.725     31.7%
+
+All benchmark accounting checks passed.

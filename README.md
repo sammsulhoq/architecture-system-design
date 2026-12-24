@@ -1,281 +1,221 @@
 # Architecture & System Design
 
-A practical software architecture and system design engineering
-portfolio demonstrating scalable backend systems, distributed
-system concepts, API traffic management, architectural trade-offs
-and performance optimization.
+A practical software architecture and system design engineering portfolio
+demonstrating scalable backend systems, distributed system concepts, API traffic
+management, resilience, architectural trade-offs and performance optimization.
 
-Each implementation combines architectural concepts with working
-C# and .NET applications, automated testing, performance benchmarking
-and technical documentation.
+Each implementation combines architectural concepts with working C# and .NET
+applications, automated testing, comparative benchmarks and technical documentation.
 
 Built and maintained by **Sammsul Hoque Choudhary**.
 
 ![C#](https://img.shields.io/badge/C%23-Language-512BD4)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
 ![System Design](https://img.shields.io/badge/System_Design-Architecture-0369A1)
-![Automated Tests](https://img.shields.io/badge/Automated_Tests-174-success)
-![Implementations](https://img.shields.io/badge/Implementations-6-success)
-
----
+![Automated Tests](https://img.shields.io/badge/Automated_Tests-215-success)
+![Implementations](https://img.shields.io/badge/Implementations-7-success)
 
 ## Overview
 
-This repository explores practical approaches to designing reliable,
-maintainable and scalable software systems.
-
-The objective is not only to implement individual system design
-concepts, but also to evaluate their behaviour, engineering
-trade-offs and applicability to real-world software architecture.
+This repository explores practical approaches to designing reliable, maintainable
+and scalable software systems. Its purpose is to evaluate not only how a
+design pattern works, but also its operational behaviour, limitations and
+engineering trade-offs.
 
 The implementations focus on:
 
 - Distributed systems and backend architecture.
 - Caching strategies and memory optimization.
 - Probabilistic data structures.
-- API traffic management.
-- Concurrent request processing.
-- Software reliability and fault tolerance.
-- Performance measurement.
-- Architectural decision-making.
-- Automated software testing.
+- API traffic management and resource protection.
+- Resilience and fault tolerance.
+- Concurrent processing and operational observability.
+- Reproducible testing and comparative performance measurement.
 
-Each implementation is independently runnable.
-
----
+Each concept is independently runnable. Related supporting projects and
+benchmarks complement the primary implementation.
 
 ## Portfolio at a Glance
 
-| Category                        | Implementations | Automated Tests |
-| ------------------------------- | --------------: | --------------: |
-| Caching and Distributed Systems |               4 |              88 |
-| Probabilistic Data Structures   |               1 |              28 |
-| API Traffic Management          |               1 |              58 |
-| **Total**                       |           **6** |         **174** |
-
----
+| Category | Implementations | Automated Tests |
+|---|---:|---:|
+| Caching and Distributed Systems | 4 | 88 |
+| Probabilistic Data Structures | 1 | 28 |
+| API Traffic Management | 1 | 58 |
+| Resilience and Fault Tolerance | 1 | 41 |
+| **Total** | **7** | **215** |
 
 ## System Design Implementations
 
 ### Caching and Distributed Systems
 
-| ID     | Implementation                                    | Key Concepts                                                         | Tests |
-| ------ | ------------------------------------------------- | -------------------------------------------------------------------- | ----: |
-| SD-001 | [Consistent Hashing](caching/consistent-hashing/) | Hash rings, virtual nodes, key distribution, node rebalancing        |    18 |
-| SD-002 | [LRU Cache](caching/lru-cache/)                   | Least Recently Used eviction, constant-time cache operations         |    22 |
-| SD-003 | [LFU Cache](caching/lfu-cache/)                   | Least Frequently Used eviction, frequency tracking, LRU tie-breaking |    23 |
-| SD-004 | [Cache-Aside](caching/cache-aside/)               | TTL, negative caching, invalidation, cache stampede prevention       |    25 |
+| ID | Implementation | Key Concepts | Tests |
+|---|---|---|---:|
+| SD-001 | [Consistent Hashing](caching/consistent-hashing/) | Hash rings, virtual nodes, node rebalancing and key distribution | 18 |
+| SD-002 | [LRU Cache](caching/lru-cache/) | Recency-based eviction and constant-time average cache operations | 22 |
+| SD-003 | [LFU Cache](caching/lfu-cache/) | Frequency-based eviction, frequency buckets and LRU tie-breaking | 23 |
+| SD-004 | [Cache-Aside](caching/cache-aside/) | TTL, negative caching, invalidation, stampede prevention and observability | 25 |
 
 ### Probabilistic Data Structures
 
-| ID     | Implementation                              | Key Concepts                                                                  | Tests |
-| ------ | ------------------------------------------- | ----------------------------------------------------------------------------- | ----: |
-| SD-005 | [Bloom Filter](probabilistic/bloom-filter/) | Probabilistic membership, saturation monitoring, cache penetration prevention |    28 |
+| ID | Implementation | Key Concepts | Tests |
+|---|---|---|---:|
+| SD-005 | [Bloom Filter](probabilistic/bloom-filter/) | Probabilistic membership, saturation monitoring and cache penetration prevention | 28 |
 
 ### API Traffic Management
 
-| ID     | Implementation                  | Key Concepts                                                           | Tests |
-| ------ | ------------------------------- | ---------------------------------------------------------------------- | ----: |
-| SD-006 | [Rate Limiting](rate-limiting/) | Fixed Window, Sliding Window Log, Sliding Window Counter, Token Bucket |    58 |
+| ID | Implementation | Key Concepts | Tests |
+|---|---|---|---:|
+| SD-006 | [Rate Limiting](rate-limiting/) | Fixed Window, Sliding Window Log, Sliding Window Counter and Token Bucket | 58 |
 
----
+### Resilience and Fault Tolerance
+
+| ID | Implementation | Key Concepts | Tests |
+|---|---|---|---:|
+| SD-007 | [Circuit Breaker](resilience/circuit-breaker/) | State machine, failure policies, concurrent recovery, async execution, HTTP failure classification and observability | 41 |
 
 ## Implementation Highlights
 
 ### SD-001 — Consistent Hashing
 
-A distributed caching simulation demonstrating predictable key
-distribution across multiple cache nodes.
+A distributed caching simulation demonstrating predictable key distribution
+across multiple cache nodes.
 
-Key capabilities:
-
-- Deterministic hashing.
-- Virtual nodes.
+- Deterministic hashing and virtual nodes.
 - Efficient hash-ring lookup.
 - Dynamic node addition and removal.
-- Controlled key redistribution.
-- Concurrent access.
+- Controlled key redistribution and concurrent access.
 - Comparative key redistribution benchmarks.
 
-[Implementation](caching/consistent-hashing/) |
-[Benchmark Results](caching/consistent-hashing/benchmarks/results.txt)
+[Implementation](caching/consistent-hashing/) ·
+[Benchmark results](caching/consistent-hashing/benchmarks/results.txt)
 
 ### SD-002 — LRU Cache
 
-A generic Least Recently Used cache implementation combining a
-dictionary with a doubly linked list.
-
-Key capabilities:
+A generic Least Recently Used cache using a dictionary and doubly linked list.
 
 - Constant-time average cache operations.
-- Recency-based eviction.
-- Configurable capacity.
-- Thread-safe cache access.
-- Operational statistics.
-- Automated behavioural and concurrency tests.
+- Recency-based eviction and configurable capacity.
+- Thread-safe access and operational statistics.
+- Behavioural and concurrency tests.
 
-[Implementation](caching/lru-cache/) |
-[Benchmark Results](caching/lru-cache/benchmarks/results.txt)
+[Implementation](caching/lru-cache/) ·
+[Benchmark results](caching/lru-cache/benchmarks/results.txt)
 
 ### SD-003 — LFU Cache
 
-A generic Least Frequently Used cache implementation using
-frequency-based eviction.
+A generic Least Frequently Used cache using frequency-based eviction.
 
-Key capabilities:
-
-- Frequency tracking.
-- Frequency bucket management.
+- Frequency tracking and ordered frequency buckets.
 - LRU tie-breaking.
-- Thread-safe cache operations.
-- Cache statistics.
-- Comparative eviction-policy benchmarks.
+- Thread-safe operations and cache statistics.
+- Comparative FIFO, LRU and LFU eviction benchmarks.
 
-[Implementation](caching/lfu-cache/) |
-[Comparative Benchmark](benchmarks/caching/eviction-policies/results.txt)
+[Implementation](caching/lfu-cache/) ·
+[Comparative benchmark results](benchmarks/caching/eviction-policies/results.txt)
 
 ### SD-004 — Cache-Aside
 
-A practical application of the Cache-Aside pattern using SQLite
-as a persistent data source.
+A practical application of the Cache-Aside pattern with SQLite persistence.
 
-Key capabilities:
+- On-demand cache population, absolute TTL and negative caching.
+- Write invalidation and cache stampede prevention.
+- Lock striping, database load measurement and observability.
 
-- On-demand cache population.
-- Absolute TTL.
-- Negative caching.
-- Write invalidation.
-- Cache stampede prevention.
-- Lock striping.
-- Database load measurement.
-- Cache observability.
-
-[Implementation](caching/cache-aside/) |
-[Benchmark Results](benchmarks/caching/cache-aside/results.txt)
+[Implementation](caching/cache-aside/) ·
+[Benchmark results](benchmarks/caching/cache-aside/results.txt)
 
 ### SD-005 — Bloom Filter
 
-A probabilistic data structure demonstrating compact membership
-testing and database load reduction.
-
-Key capabilities:
+A probabilistic data structure demonstrating compact membership testing and
+database load reduction.
 
 - Deterministic double hashing.
-- Configurable capacity and false-positive probability.
+- Configurable capacity and target false-positive probability.
 - Thread-safe membership operations.
-- Saturation monitoring.
-- Estimated cardinality.
-- Cache penetration prevention.
-- Memory and throughput benchmarking.
+- Saturation monitoring and estimated cardinality.
+- Cache penetration prevention and memory benchmarking.
 
-[Implementation](probabilistic/bloom-filter/) |
-[Benchmark Results](benchmarks/probabilistic/bloom-filter/results.txt)
+[Implementation](probabilistic/bloom-filter/) ·
+[Benchmark results](benchmarks/probabilistic/bloom-filter/results.txt)
 
 ### SD-006 — Rate Limiting
 
-A comparative implementation of four rate-limiting algorithms
-with practical ASP.NET Core API integration.
+Four rate-limiting algorithms with practical ASP.NET Core API integration.
 
-Implemented algorithms:
+- Fixed Window Counter, Sliding Window Log, Sliding Window Counter and Token Bucket.
+- Independent client quotas, concurrent enforcement and safe partition cleanup.
+- HTTP 429 responses, retry information and remaining quota headers.
+- Operational statistics and HTTP integration tests.
 
-- Fixed Window Counter.
-- Sliding Window Log.
-- Sliding Window Counter.
-- Token Bucket.
+[Implementation](rate-limiting/) ·
+[Algorithm source](rate-limiting/algorithms/) ·
+[ASP.NET Core API](rate-limiting/api/) ·
+[Benchmark results](benchmarks/rate-limiting/results.txt)
 
-Key capabilities:
+### SD-007 — Circuit Breaker
 
-- Independent client quotas.
-- Configurable traffic policies.
-- Concurrent request enforcement.
-- Safe inactive partition cleanup.
-- HTTP 429 responses.
-- Retry-After response headers.
-- Operational statistics.
-- ASP.NET Core integration testing.
-- Comparative performance and memory benchmarks.
+A resilience pattern implementation with configurable failure detection,
+controlled recovery and a practical HTTP dependency integration.
 
-[Implementation](rate-limiting/) |
-[Algorithm Source](rate-limiting/algorithms/) |
-[ASP.NET Core API](rate-limiting/api/) |
-[Benchmark Results](benchmarks/rate-limiting/results.txt)
+- Closed, Open and Half-Open state machine.
+- Consecutive failures and rolling failure-rate policies.
+- Single in-flight recovery probe and configurable recovery success threshold.
+- Generation-based protection against stale concurrent completions.
+- Synchronous and asynchronous execution, exception classification and caller cancellation.
+- HTTP client adapter, runnable ASP.NET Core downstream simulator and operational statistics.
+- Comparative outage, recovery and intermittent-failure simulations.
 
----
+[Implementation](resilience/circuit-breaker/) ·
+[Downstream HTTP simulator](resilience/circuit-breaker-downstream/) ·
+[Automated tests](tests/resilience/circuit-breaker/) ·
+[Benchmark results](benchmarks/resilience/circuit-breaker/results.txt)
 
 ## Performance Benchmarking
 
-Performance benchmarks are designed to evaluate relevant
-architectural trade-offs rather than establish a single
-universally superior implementation.
+The benchmarks evaluate architectural trade-offs rather than establish a
+universally superior implementation. Actual execution results are linked below.
 
-| Benchmark          | Evaluation                                                              | Results                                                      |
-| ------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Consistent Hashing | Key distribution and redistribution                                     | [Results](caching/consistent-hashing/benchmarks/results.txt) |
-| LRU Cache          | Cache eviction and lookup behaviour                                     | [Results](caching/lru-cache/benchmarks/results.txt)          |
-| Eviction Policies  | FIFO, LRU and LFU across access patterns                                | [Results](benchmarks/caching/eviction-policies/results.txt)  |
-| Cache-Aside        | Database read reduction and cache effectiveness                         | [Results](benchmarks/caching/cache-aside/results.txt)        |
-| Bloom Filter       | Membership throughput, memory efficiency and false-positive probability | [Results](benchmarks/probabilistic/bloom-filter/results.txt) |
-| Rate Limiting      | Traffic enforcement, concurrent processing and memory consumption       | [Results](benchmarks/rate-limiting/results.txt)              |
+| Benchmark | Evaluation | Results |
+|---|---|---|
+| Consistent Hashing | Key distribution and redistribution | [Results](caching/consistent-hashing/benchmarks/results.txt) |
+| LRU Cache | Cache eviction and lookup behaviour | [Results](caching/lru-cache/benchmarks/results.txt) |
+| Eviction Policies | FIFO, LRU and LFU across access patterns | [Results](benchmarks/caching/eviction-policies/results.txt) |
+| Cache-Aside | Database read reduction and cache effectiveness | [Results](benchmarks/caching/cache-aside/results.txt) |
+| Bloom Filter | Membership throughput, memory and false-positive probability | [Results](benchmarks/probabilistic/bloom-filter/results.txt) |
+| Rate Limiting | Traffic enforcement, concurrency and memory | [Results](benchmarks/rate-limiting/results.txt) |
+| Circuit Breaker | Dependency calls, failures, local rejections, recovery and execution time | [Results](benchmarks/resilience/circuit-breaker/results.txt) |
 
-### Benchmark Methodology
+Metrics vary by workload and include execution duration, throughput, memory,
+cache hit ratios, key redistribution, database call reduction, rejected
+requests and downstream failure outcomes.
 
-Depending on the implementation, benchmarks evaluate:
-
-- Execution duration.
-- Operation throughput.
-- Memory consumption.
-- Cache hit and miss ratios.
-- Database read reduction.
-- Key redistribution.
-- False-positive probability.
-- Concurrent request behaviour.
-- Accepted and rejected requests.
-
-Benchmark results depend on hardware, runtime configuration,
-workload characteristics and operating conditions.
-
-Where applicable, theoretical expectations are distinguished
-from measured execution results.
-
----
+Measurements depend on hardware, runtime and operating conditions.
+Theoretical expectations are distinguished from measured results.
 
 ## Automated Testing
 
-The repository contains automated tests covering:
+| Implementation | Test Cases |
+|---|---:|
+| Consistent Hashing | 18 |
+| LRU Cache | 22 |
+| LFU Cache | 23 |
+| Cache-Aside | 25 |
+| Bloom Filter | 28 |
+| Rate Limiting | 58 |
+| Circuit Breaker | 41 |
+| **Total** | **215** |
 
-- Functional correctness.
-- Boundary conditions.
-- Invalid input handling.
-- Data consistency.
-- Concurrent operations.
-- Failure scenarios.
-- Time-dependent behaviour.
-- Persistent storage integration.
-- HTTP API integration.
+Tests cover functional correctness, input validation, boundary conditions,
+data consistency, concurrency, failure scenarios, time-dependent behaviour,
+persistent storage integration and HTTP integration.
 
-### Test Coverage
-
-| Implementation     | Test Cases |
-| ------------------ | ---------: |
-| Consistent Hashing |         18 |
-| LRU Cache          |         22 |
-| LFU Cache          |         23 |
-| Cache-Aside        |         25 |
-| Bloom Filter       |         28 |
-| Rate Limiting      |         58 |
-| **Total**          |    **174** |
-
-Tests use deterministic time providers where appropriate,
-allowing time-dependent behaviour to be validated without
-unnecessary execution delays.
+Deterministic time providers are used where appropriate to validate
+time-dependent behaviour without real-time delays.
 
 [Explore automated tests](tests/)
 
----
-
 ## Engineering Approach
-
-Each implementation follows a consistent engineering process.
 
 ```mermaid
 flowchart TD
@@ -288,23 +228,15 @@ flowchart TD
     G --> H[Documentation]
 ```
 
-The objective is to establish a complete understanding of
-each architectural concept, including its implementation,
-operational behaviour and limitations.
-
-### Architectural Principles
-
-| Principle                | Application                                                |
-| ------------------------ | ---------------------------------------------------------- |
-| Separation of Concerns   | Independent components with clear responsibilities         |
-| Deterministic Behaviour  | Reproducible algorithms and test scenarios                 |
-| Concurrency Correctness  | Appropriate synchronization of mutable state               |
-| Observability            | Meaningful statistics and operational metrics              |
-| Resource Efficiency      | Consideration of memory and computational overhead         |
-| Testability              | Repeatable unit and integration tests                      |
-| Architectural Trade-offs | Explicit documentation of design decisions and limitations |
-
----
+| Principle | Application |
+|---|---|
+| Separation of concerns | Independent components with clear responsibilities |
+| Deterministic behaviour | Reproducible algorithms and test scenarios |
+| Concurrency correctness | Synchronized mutable state and explicit admission rules |
+| Observability | Meaningful counters and operational statistics |
+| Resource efficiency | Memory and computational trade-offs |
+| Testability | Repeatable unit and integration tests |
+| Architectural trade-offs | Explicit decision rationale and known limitations |
 
 ## Repository Structure
 
@@ -315,55 +247,49 @@ architecture-system-design/
 │   │   ├── benchmarks/
 │   │   │   └── results.txt
 │   │   └── ConsistentHashingCache.csproj
-│   │
 │   ├── lru-cache/
 │   │   ├── benchmarks/
 │   │   │   └── results.txt
 │   │   └── LruCache.csproj
-│   │
 │   ├── lfu-cache/
 │   │   └── LfuCache.csproj
-│   │
 │   └── cache-aside/
 │       └── CacheAside.csproj
-│
 ├── probabilistic/
 │   └── bloom-filter/
 │       └── BloomFilterDemo.csproj
-│
 ├── rate-limiting/
 │   ├── algorithms/
 │   │   └── RateLimitingDemo.csproj
 │   └── api/
 │       └── RateLimitingDemo.Api.csproj
-│
+├── resilience/
+│   ├── circuit-breaker/
+│   │   ├── CircuitBreakerDemo.csproj
+│   │   └── validate.sh
+│   └── circuit-breaker-downstream/
+│       └── CircuitBreakerDemo.Downstream.csproj
 ├── tests/
 │   ├── caching/
 │   ├── probabilistic/
-│   └── rate-limiting/
-│
+│   ├── rate-limiting/
+│   └── resilience/
+│       └── circuit-breaker/
 ├── benchmarks/
 │   ├── caching/
 │   │   ├── eviction-policies/
 │   │   └── cache-aside/
-│   │
 │   ├── probabilistic/
 │   │   └── bloom-filter/
-│   │
-│   └── rate-limiting/
-│
+│   ├── rate-limiting/
+│   └── resilience/
+│       └── circuit-breaker/
 ├── .gitignore
 └── README.md
 ```
 
-The structure above highlights the primary project and
-benchmark locations. Implementation source files and
-build artifacts are omitted for readability.
-
-Each implementation contains its own source code,
-execution instructions and technical documentation.
-
----
+Primary projects and benchmark locations are shown; individual source files,
+test files and generated build artifacts are omitted for readability.
 
 ## Getting Started
 
@@ -371,115 +297,87 @@ execution instructions and technical documentation.
 
 - .NET 10 SDK.
 - Git.
-
-### Clone the Repository
+- Bash for the optional validation scripts.
 
 ```bash
 git clone https://github.com/sammsulhoq/architecture-system-design.git
-```
-
-```bash
 cd architecture-system-design
 ```
 
-### Run Consistent Hashing
+### Run Console Demonstrations
 
 ```bash
-dotnet run \
-  --project caching/consistent-hashing/ConsistentHashingCache.csproj
-```
-
-### Run LRU Cache
-
-```bash
-dotnet run \
-  --project caching/lru-cache/LruCache.csproj
-```
-
-### Run LFU Cache
-
-```bash
-dotnet run \
-  --project caching/lfu-cache/LfuCache.csproj
-```
-
-### Run Cache-Aside
-
-```bash
-dotnet run \
-  --project caching/cache-aside/CacheAside.csproj
-```
-
-### Run Bloom Filter
-
-```bash
-dotnet run \
-  --project probabilistic/bloom-filter/BloomFilterDemo.csproj
-```
-
-### Run Rate Limiting Algorithms
-
-```bash
-dotnet run \
-  --project rate-limiting/algorithms/RateLimitingDemo.csproj
+dotnet run --project caching/consistent-hashing/ConsistentHashingCache.csproj
+dotnet run --project caching/lru-cache/LruCache.csproj
+dotnet run --project caching/lfu-cache/LfuCache.csproj
+dotnet run --project caching/cache-aside/CacheAside.csproj
+dotnet run --project probabilistic/bloom-filter/BloomFilterDemo.csproj
+dotnet run --project rate-limiting/algorithms/RateLimitingDemo.csproj
+dotnet run --project resilience/circuit-breaker/CircuitBreakerDemo.csproj
 ```
 
 ### Run the Rate Limiting API
 
 ```bash
-dotnet run \
-  --no-launch-profile \
+dotnet run --no-launch-profile \
   --project rate-limiting/api/RateLimitingDemo.Api.csproj \
   --urls http://127.0.0.1:5080
 ```
 
-The API uses public demonstration credentials and is
-intended for local execution.
+### Run the Circuit Breaker HTTP Demonstration
+
+In the first terminal:
+
+```bash
+dotnet run --project resilience/circuit-breaker-downstream/CircuitBreakerDemo.Downstream.csproj
+```
+
+In a second terminal:
+
+```bash
+dotnet run --project resilience/circuit-breaker/CircuitBreakerDemo.csproj -- --http
+```
+
+Both API examples are intended for local demonstration, not exposure to public traffic.
 
 ### Execute Automated Tests
 
-Example:
-
 ```bash
-dotnet test \
-  tests/rate-limiting/RateLimitingDemo.Tests.csproj
+dotnet test tests/rate-limiting/RateLimitingDemo.Tests.csproj
+dotnet test tests/resilience/circuit-breaker/CircuitBreakerDemo.Tests.csproj
 ```
 
 ### Execute Performance Benchmarks
 
-Example:
-
 ```bash
 dotnet run --configuration Release \
-  --project benchmarks/rate-limiting/RateLimitingDemo.Benchmarks.csproj
+  --project benchmarks/resilience/circuit-breaker/CircuitBreakerDemo.Benchmarks.csproj
 ```
 
-Additional instructions are available in the README
-associated with each implementation.
+To build, run, test and capture the Circuit Breaker benchmark in one command:
 
----
+```bash
+bash resilience/circuit-breaker/validate.sh
+```
+
+Additional execution instructions are available in each implementation README.
 
 ## Technology Stack
 
-| Area                       | Technologies                                      |
-| -------------------------- | ------------------------------------------------- |
-| Programming Language       | C#                                                |
-| Application Runtime        | .NET 10                                           |
-| Web APIs                   | ASP.NET Core                                      |
-| Persistent Storage         | SQLite                                            |
-| Unit Testing               | xUnit                                             |
-| Integration Testing        | ASP.NET Core Test Host                            |
-| Concurrency                | Thread synchronization and concurrent collections |
-| Performance Analysis       | Stopwatch and managed-memory measurements         |
-| Architecture Documentation | Markdown and Mermaid                              |
-| Version Control            | Git and GitHub                                    |
-
----
+| Area | Technologies |
+|---|---|
+| Programming language | C# |
+| Application runtime | .NET 10 |
+| Web APIs | ASP.NET Core |
+| HTTP integrations | HttpClient and HttpMessageHandler |
+| Persistent storage | SQLite |
+| Unit and integration testing | xUnit, ASP.NET Core Test Host and controlled HTTP handlers |
+| Concurrency | Thread synchronization, concurrent collections and asynchronous tasks |
+| Performance analysis | Stopwatch and managed-memory measurements |
+| Technical documentation | Markdown and Mermaid |
+| Version control | Git and GitHub |
 
 ## Development Roadmap
-
-The repository is continuously expanded to cover additional
-software architecture and distributed systems concepts.
 
 ### Caching and Distributed Systems
 
@@ -508,7 +406,7 @@ software architecture and distributed systems concepts.
 
 ### Resilience and Fault Tolerance
 
-- [ ] Circuit Breaker
+- [x] Circuit Breaker
 - [ ] Retry with Exponential Backoff
 - [ ] Bulkhead Isolation
 - [ ] Timeout Pattern
@@ -537,27 +435,14 @@ software architecture and distributed systems concepts.
 - [ ] Tenant-Specific Resource Quotas
 - [ ] Configuration-Driven Workflows
 
----
-
 ## Architectural Scope
 
-The implementations in this repository are educational
-engineering references and practical architecture demonstrations.
+These implementations are practical architecture demonstrations and
+educational engineering references, not production-ready infrastructure.
 
-They illustrate system design principles, implementation
-strategies and operational trade-offs.
-
-Production adoption requires additional consideration of:
-
-- Business-specific requirements.
-- Distributed coordination.
-- Security and authorization.
-- Infrastructure scalability.
-- Failure recovery.
-- Operational monitoring.
-- Resource constraints.
-
----
+Production adoption requires additional consideration of business requirements,
+distributed coordination, security, scalability, failure recovery, monitoring
+and resource constraints.
 
 ## About the Author
 
@@ -566,21 +451,13 @@ Production adoption requires additional consideration of:
 Senior Software Engineer | Software & Cloud Architecture |
 AWS Certified Solutions Architect – Associate
 
-Professional interests include:
-
-- Backend software engineering.
-- Distributed systems.
-- Cloud-native application architecture.
-- Enterprise SaaS modernization.
-- Technical leadership.
-- Software reliability and performance.
+Professional interests: backend engineering, distributed systems, cloud-native
+architecture, enterprise SaaS modernization, technical leadership, software
+reliability and performance.
 
 [GitHub Profile](https://github.com/sammsulhoq)
 
----
-
 ## Project Status
 
-Actively maintained and expanded with new system design
-implementations, automated tests, performance benchmarks
-and architectural documentation.
+Actively maintained and expanded with new implementations, automated tests,
+benchmarks and architecture documentation.
