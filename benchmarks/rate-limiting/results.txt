@@ -1,0 +1,155 @@
+RATE LIMITING COMPARATIVE BENCHMARK
+==========================================================================================
+Runtime            : .NET 10.0.16
+Operating system   : Ubuntu 24.04.5 LTS
+Architecture       : X64
+Logical processors : 12
+Timestamp (UTC)    : 2026-12-24T04:24:02.5969822Z
+Permit limit       : 100
+Window             : 10 seconds
+Token Bucket refill: 10 tokens/second
+
+Measured iterations: 3
+Maximum parallelism: 8
+
+==========================================================================================
+WORKLOAD: Steady traffic
+==========================================================================================
+Total requests      : 1,000
+Simulated duration  : 99.90s
+
+Algorithm                   Median ms        Req/sec     Allowed    Rejected    Accept %
+----------------------------------------------------------------------------------------
+Fixed Window                    0.207      4,837,929       1,000           0     100.00%
+  Active partitions: 1
+  Iterations (ms): 5.649, 0.207, 0.202
+Sliding Window Log              0.145      6,872,852       1,000           0     100.00%
+  Active partitions: 1
+  Iterations (ms): 0.172, 0.144, 0.145
+Sliding Window Counter          0.278      3,594,536         991           9      99.10%
+  Active partitions: 1
+  Iterations (ms): 0.278, 4.902, 0.246
+Token Bucket                    0.248      4,025,765       1,000           0     100.00%
+  Active partitions: 1
+  Iterations (ms): 0.248, 0.252, 0.246
+
+==========================================================================================
+WORKLOAD: Sudden burst
+==========================================================================================
+Total requests      : 700
+Simulated duration  : 10.00s
+
+Algorithm                   Median ms        Req/sec     Allowed    Rejected    Accept %
+----------------------------------------------------------------------------------------
+Fixed Window                    0.115      6,102,877         200         500      28.57%
+  Active partitions: 1
+  Iterations (ms): 0.122, 0.104, 0.115
+Sliding Window Log              0.097      7,238,883         200         500      28.57%
+  Active partitions: 1
+  Iterations (ms): 0.101, 0.097, 0.093
+Sliding Window Counter          0.227      3,078,276         100         600      14.29%
+  Active partitions: 1
+  Iterations (ms): 0.248, 0.227, 0.204
+Token Bucket                    0.177      3,963,760         200         500      28.57%
+  Active partitions: 1
+  Iterations (ms): 0.183, 0.165, 0.177
+
+==========================================================================================
+WORKLOAD: Boundary burst
+==========================================================================================
+Total requests      : 200
+Simulated duration  : 10.00s
+
+Algorithm                   Median ms        Req/sec     Allowed    Rejected    Accept %
+----------------------------------------------------------------------------------------
+Fixed Window                    0.035      5,780,347         200           0     100.00%
+  Active partitions: 1
+  Iterations (ms): 0.034, 0.043, 0.035
+Sliding Window Log              0.042      4,716,981         100         100      50.00%
+  Active partitions: 1
+  Iterations (ms): 0.037, 0.042, 0.193
+Sliding Window Counter          0.062      3,246,753         100         100      50.00%
+  Active partitions: 1
+  Iterations (ms): 0.062, 0.061, 0.065
+Token Bucket                    0.049      4,048,583         101          99      50.50%
+  Active partitions: 1
+  Iterations (ms): 0.051, 0.049, 0.049
+
+==========================================================================================
+WORKLOAD: High client cardinality
+==========================================================================================
+Total requests      : 100,000
+Simulated duration  : 0.00s
+
+Algorithm                   Median ms        Req/sec     Allowed    Rejected    Accept %
+----------------------------------------------------------------------------------------
+Fixed Window                   16.394      6,099,904     100,000           0     100.00%
+  Active partitions: 20,000
+  Iterations (ms): 17.547, 16.394, 13.771
+Sliding Window Log             15.551      6,430,372     100,000           0     100.00%
+  Active partitions: 20,000
+  Iterations (ms): 18.662, 14.741, 15.551
+Sliding Window Counter         27.502      3,636,086     100,000           0     100.00%
+  Active partitions: 20,000
+  Iterations (ms): 27.502, 34.206, 23.845
+Token Bucket                   24.398      4,098,663     100,000           0     100.00%
+  Active partitions: 20,000
+  Iterations (ms): 25.868, 21.558, 24.398
+
+==========================================================================================
+WORKLOAD: Concurrent single-client traffic
+==========================================================================================
+Total requests      : 100,000
+Simulated duration  : 0.00s
+
+Algorithm                   Median ms        Req/sec     Allowed    Rejected    Accept %
+----------------------------------------------------------------------------------------
+Fixed Window                   14.466      6,912,857         100      99,900       0.10%
+  Active partitions: 1
+  Iterations (ms): 14.466, 13.862, 15.508
+Sliding Window Log             10.641      9,397,613         100      99,900       0.10%
+  Active partitions: 1
+  Iterations (ms): 13.886, 10.641, 10.134
+Sliding Window Counter         38.794      2,577,751         100      99,900       0.10%
+  Active partitions: 1
+  Iterations (ms): 39.205, 36.507, 38.794
+Token Bucket                   14.361      6,963,352         100      99,900       0.10%
+  Active partitions: 1
+  Iterations (ms): 12.147, 14.998, 14.361
+
+==========================================================================================
+WORKLOAD: Concurrent multi-client traffic
+==========================================================================================
+Total requests      : 200,000
+Simulated duration  : 0.00s
+
+Algorithm                   Median ms        Req/sec     Allowed    Rejected    Accept %
+----------------------------------------------------------------------------------------
+Fixed Window                   27.281      7,331,083     100,000     100,000      50.00%
+  Active partitions: 1,000
+  Iterations (ms): 29.585, 24.015, 27.281
+Sliding Window Log             26.876      7,441,556     100,000     100,000      50.00%
+  Active partitions: 1,000
+  Iterations (ms): 23.596, 26.876, 31.459
+Sliding Window Counter         77.966      2,565,221     100,000     100,000      50.00%
+  Active partitions: 1,000
+  Iterations (ms): 77.966, 83.597, 35.541
+Token Bucket                   29.860      6,697,856     100,000     100,000      50.00%
+  Active partitions: 1,000
+  Iterations (ms): 30.002, 29.860, 28.464
+
+==========================================================================================
+RETAINED MEMORY BENCHMARK
+==========================================================================================
+Client partitions per instance: 2,000
+Requests per client: 100
+Retained copies: 5
+
+Algorithm                       Total KiB      Bytes/client
+-----------------------------------------------------------
+Fixed Window                       253.51            129.80
+Sliding Window Log               2,346.53          1,201.43
+Sliding Window Counter             253.51            129.80
+Token Bucket                       316.80            162.20
+
+All benchmarks completed successfully.
